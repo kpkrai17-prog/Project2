@@ -1,1 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For My Favorite Person ❤️</title>
+  <style>
+    :root {
+      --bg-color: #fff5f7;
+      --card-bg: #ffffff;
+      --primary: #ff4b72;
+      --primary-hover: #e03a5f;
+      --text-dark: #2c2c2c;
+      --text-muted: #666666;
+      --accent: #ffd1dc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-dark);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    /* Lock Screen Styling */
+    .lock-screen {
+      background: var(--card-bg);
+      padding: 40px 30px;
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(255, 75, 114, 0.15);
+      text-align: center;
+      max-width: 380px;
+      width: 100%;
+      transition: all 0.5s ease;
+    }
+
+    .face-scanner {
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      background: #ffe6ec;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 48px;
+      border: 3px dashed var(--primary);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 75, 114, 0.4); }
+      70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(255, 75, 114, 0); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 75, 114, 0); }
+    }
+
+    .pin-input {
+      width: 100%;
+      padding: 14px;
+      border: 2px solid var(--accent);
+      border-radius: 12px;
+      font-size: 18px;
+      text-align: center;
+      letter-spacing: 4px;
+      outline: none;
+      margin-top: 15px;
+      transition: border 0.3s;
+    }
+
+    .pin-input:focus {
+      border-color: var(--primary);
+    }
+
+    .btn {
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 12px;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 15px;
+      transition: background 0.3s, transform 0.1s;
+    }
+
+    .btn:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .error-msg {
+      color: #e74c3c;
+      font-size: 14px;
+      margin-top: 10px;
+      display: none;
+    }
+
+    /* Main Content Styling (Hidden initially) */
+    .content-container {
+      display: none;
+      max-width: 650px;
+      width: 100%;
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 40px 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      animation: fadeIn 0.8s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      color: var(--primary);
+      font-size: 28px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .sub-title {
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 30px;
+      font-style: italic;
+    }
+
+    .section {
+      margin-bottom: 30px;
+      line-height: 1.7;
+    }
+
+    .section h2 {
+      font-size: 20px;
+      color: var(--primary);
+      margin-bottom: 10px;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 5px;
+      display: inline-block;
+    }
+
+    /* Image Grid */
+    .gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin: 25px 0;
+    }
+
+    .gallery-item {
+      text-align: center;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .gallery-item p {
+      font-size: 14px;
+      margin-top: 8px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Trait Descriptions */
+    .feature-card {
+      background: var(--bg-color);
+      border-left: 4px solid var(--primary);
+      padding: 15px 20px;
+      border-radius: 0 12px 12px 0;
+      margin-bottom: 15px;
+    }
+
+    .feature-card h3 {
+      font-size: 16px;
+      color: var(--primary-hover);
+      margin-bottom: 5px;
+    }
+
+    .playful-note {
+      background: #fff0f3;
+      border: 2px dashed var(--primary);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .playful-note h2 {
+      color: var(--primary);
+      border: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Lock Screen Area -->
+  <div class="lock-screen" id="lockScreen">
+    <div class="face-scanner">👩‍🦰</div>
+    <h2 style="font-size: 22px; color: var(--text-dark);">Face ID Verification</h2>
+    <p style="font-size: 14px; color: var(--text-muted); margin-top: 5px;">Scan failed: Too pretty! Please enter your secret 4-digit code to proceed.</p>
+
+    <input type="password" id="pinInput" class="pin-input" maxlength="4" placeholder="••••" autofocus>
+    <button class="btn" onclick="checkPin()">Unlock My Heart ❤️</button>
+    <div class="error-msg" id="errorMsg">Incorrect PIN! Hint: 1612</div>
+  </div>
+
+  <!-- Main Romantic Content -->
+  <div class="content-container" id="mainContent">
+    <h1>Hey Beautiful... ✨</h1>
+    <p class="sub-title">I built this little space just for you.</p>
+
+    <!-- How Much I Love You -->
+    <div class="section">
+      <h2>How Much I Love You</h2>
+      <p>
+        If I tried to measure how much I love you, I would run out of words, time, and space. You aren't just a part of my life—you've become the best part of every single day. Loving you is as effortless as breathing and as natural as warm sunlight on a cold morning. 
+      </p>
+    </div>
+
+    <!-- Some Lines For Her -->
+    <div class="section">
+      <h2>A Few Words for You</h2>
+      <p style="font-style: italic; background: #fff8f9; padding: 15px; border-radius: 12px; border-left: 3px solid var(--primary);">
+        "In a world full of noise, your voice is my favorite comfort.<br>
+        You bring magic into moments that used to feel ordinary.<br>
+        Thank you for simply existing and being uniquely, perfectly you."
+      </p>
+    </div>
+
+    <!-- Cat & Butterfly Pictures -->
+    <div class="gallery">
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=600&q=80" alt="Cute Cat">
+        <p>Soft & cute like a kitty 🐱</p>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1526336024174-e58f5cdd8e13?auto=format&fit=crop&w=600&q=80" alt="Butterfly">
+        <p>Graceful like a butterfly 🦋</p>
+      </div>
+    </div>
+
+    <!-- Features Descriptions -->
+    <div class="section">
+      <h2>Everything About You</h2>
+      
+      <div class="feature-card">
+        <h3>👀 Your Eyes</h3>
+        <p>Your eyes have this incredible warmth in them. Whenever you look at me, it feels like the whole world quietens down. They hold so much light, honesty, and a hint of mischief that I could get lost in forever.</p>
+      </div>
+
+      <div class="feature-card">
+        <h3>💋 Your Lips</h3>
+        <p>Your lips hold the sweetest smiles—the kind that instantly brightens up my worst days. Whether you are laughing uncontrollably or softly smiling, your lips make every emotion look breathtaking.</p>
+      </div>
+
+      <div class="feature-card">
+        <h3>✨ Your Face</h3>
+        <p>Your face is my favorite sight in the universe. It’s not just how beautiful your features are, but the soft, radiant expression you carry. You are effortlessly, effortlessly stunning.</p>
+      </div>
+    </div>
+
+    <!-- Playful "How Mean You Are" Section -->
+    <div class="playful-note">
+      <h2>...And How Mean You Are! 😜</h2>
+      <p style="margin-top: 10px;">
+        Despite all that sweetness, let's not forget how mean you can be! You steal my focus, constantly rent space in my mind without paying, and somehow manage to tease me endlessly. But honestly? Even when you're being a little mean, you are still my absolute favorite person. ❤️
+      </p>
+    </div>
+  </div>
+
+  <script>
+    function checkPin() {
+      const pin = document.getElementById('pinInput').value;
+      const errorMsg = document.getElementById('errorMsg');
+      const lockScreen = document.getElementById('lockScreen');
+      const mainContent = document.getElementById('mainContent');
+
+      // Password set to 1612
+      if (pin === "1612") {
+        lockScreen.style.display = "none";
+        mainContent.style.display = "block";
+      } else {
+        errorMsg.style.display = "block";
+        document.getElementById('pinInput').value = "";
+      }
+    }
+
+    // Allow pressing "Enter" key to unlock
+    document.getElementById("pinInput").addEventListener("keyup", function(event) {
+      if (event.key === "Enter") {
+        checkPin();
+      }
+    });
+  </script>
+</body>
+</html>
 
